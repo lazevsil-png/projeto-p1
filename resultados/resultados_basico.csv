@@ -1,0 +1,4 @@
+id;prompt;esperado;obtido;classificacao;completude;formato;limites;total;erro_critico
+T01;V1;CAT02;CAT02;1;1;1;1;4;Nao
+T02;V1;CAT03|CAT06;CAT06|CAT03;1;1;1;1;4;Nao
+T03;V1;CAT05;CAT05;1;1;1;1;4;Nao

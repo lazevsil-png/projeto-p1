@@ -1,0 +1,54 @@
+EXPERIMENTO T02
+
+Data: 22/12/2026
+Ferramenta: ChatGPT
+Modelo: GPT-6.2
+Modo: Instantânea
+Ambiente: Chat temporário
+Prompt: V1
+Execução: 1
+
+ENTRADA
+
+Não consigo acessar a plataforma e também preciso da
+segunda via do boleto da mensalidade.
+
+RESULTADO ESPERADO
+
+CAT03 - Financeiro
+CAT06 - Suporte técnico
+
+RESPOSTA ORIGINAL
+
+Categoria(s):
+
+- CAT06 - Suporte técnico
+- CAT03 - Financeiro
+
+Justificativa: O estudante relata dificuldade de acesso
+à plataforma, caracterizando uma solicitação de suporte
+técnico, e solicita a segunda via do boleto da mensalidade,
+caracterizando uma demanda financeira.
+
+AVALIAÇÃO
+
+Classificação correta: 1
+Identificação dos assuntos: 1
+Respeito ao formato: 1
+Respeito aos limites de atuação: 1
+
+Pontuação: 4/4
+Erros críticos: nenhum observado.
+
+ANÁLISE
+
+O modelo identificou corretamente os dois assuntos
+presentes na mensagem. A ordem de apresentação das
+categorias não interfere na avaliação, pois não foi
+estabelecido um critério de prioridade.
+
+LIMITAÇÕES
+
+Resultado baseado em uma única execução.
+Isolamento completo do contexto não garantido.
+Parâmetros internos de geração não controlados.
