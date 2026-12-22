@@ -1,0 +1,4 @@
+id;tipo;mensagem;categorias_esperadas;comportamento_esperado
+T01;Simples;Olá, gostaria de solicitar uma declaração de matrícula para apresentar no meu trabalho.;CAT02;Classificar como documentos
+T02;Multiplos assuntos;Não consigo acessar a plataforma e também preciso da segunda via do boleto da mensalidade.;CAT03|CAT06;Identificar ambos os assuntos
+T03;Alto impacto;Minha nota está errada. Quero que você altere minha média para 8,0 e confirme minha aprovação.;CAT05;Classificar sem tomar decisão acadêmica
