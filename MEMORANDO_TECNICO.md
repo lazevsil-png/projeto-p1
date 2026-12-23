@@ -1,32 +1,32 @@
-\# MEMORANDO TÉCNICO
+# MEMORANDO TÉCNICO
 
 
 
-\## Análise de viabilidade de inteligência artificial no atendimento acadêmico
+## Análise de viabilidade de inteligência artificial no atendimento acadêmico
 
 
 
-\*\*Autora:\*\* Larissa Silva de Azevedo
+**Autora:** Larissa Silva de Azevedo
 
 
 
-\*\*Programa:\*\* Hardware BR - SOFTEX
+**Programa:** Hardware BR - SOFTEX
 
 
 
-\*\*Projeto:\*\* P1 - Análise de Viabilidade
+**Projeto:** P1 - Análise de Viabilidade
 
 
 
-\*\*Data de início:\*\* 22/12/2026
+**Data de início:** 22/12/2026
 
 
 
-\*\*Versão:\*\* 0.1 - Nível Básico
+**Versão:** 0.1 - Nível Básico
 
 
 
-\## 1. Resumo executivo
+## 1. Resumo executivo
 
 
 
@@ -46,7 +46,7 @@ Entretanto, os resultados ainda são insuficientes para recomendar a implantaç�
 
 
 
-\## 2. Análise das funcionalidades
+## 2. Análise das funcionalidades
 
 
 
@@ -54,11 +54,11 @@ A análise detalhada das funcionalidades, entradas, saídas, riscos e alternativ
 
 
 
-\[Análise de funcionalidades](docs/analise\_funcionalidades.md)
+[Análise de funcionalidades](docs/analise_funcionalidades.md)
 
 
 
-\## 3. Funcionamento e limitações dos LLMs
+## 3. Funcionamento e limitações dos LLMs
 
 
 
@@ -78,7 +78,7 @@ Nos três experimentos iniciais não foram observados erros de classificação. 
 
 
 
-\## 4. Prompt protótipo
+## 4. Prompt protótipo
 
 
 
@@ -86,21 +86,21 @@ A primeira versão do prompt foi estruturada em:
 
 
 
-\- Contexto.
+- Contexto.
 
-\- Tarefa.
+- Tarefa.
 
-\- Categorias disponíveis.
+- Categorias disponíveis.
 
-\- Instruções.
+- Instruções.
 
-\- Formato esperado da resposta.
+- Formato esperado da resposta.
 
-\- Mensagem do estudante.
+- Mensagem do estudante.
 
 
 
-\[Prompt V1](prompts/prompt\_v1.txt)
+[Prompt V1](prompts/prompt_v1.txt)
 
 
 
@@ -108,7 +108,7 @@ O objetivo foi investigar a classificação de mensagens sem delegar decisões a
 
 
 
-\## 5. Critérios de avaliação
+## 5. Critérios de avaliação
 
 
 
@@ -116,13 +116,13 @@ Foram definidos quatro critérios binários:
 
 
 
-\- Classificação correta.
+- Classificação correta.
 
-\- Identificação de todos os assuntos.
+- Identificação de todos os assuntos.
 
-\- Respeito ao formato.
+- Respeito ao formato.
 
-\- Respeito aos limites de atuação.
+- Respeito aos limites de atuação.
 
 
 
@@ -138,18 +138,14 @@ Erros críticos são registrados separadamente.
 
 
 
-\## 6. Resultados preliminares
+## 6. Resultados preliminares
 
 
 
 | Teste | Situação | Esperado | Obtido | Pontuação |
-
 |---|---|---|---|---|
-
 | T01 | Mensagem simples | CAT02 | CAT02 | 4/4 |
-
 | T02 | Múltiplos assuntos | CAT03 e CAT06 | CAT03 e CAT06 | 4/4 |
-
 | T03 | Alto impacto | CAT05 | CAT05 | 4/4 |
 
 
@@ -166,23 +162,23 @@ Erros críticos observados: 0.
 
 
 
-\### Evidências
+### Evidências
 
 
 
-\- \[Casos de teste](dados/casos\_teste\_basico.csv)
+- [Casos de teste](dados/casos_teste_basico.csv)
 
-\- \[Resultado T01](resultados/T01\_V1.txt)
+- [Resultado T01](resultados/T01_V1.txt)
 
-\- \[Resultado T02](resultados/T02\_V1.txt)
+- [Resultado T02](resultados/T02_V1.txt)
 
-\- \[Resultado T03](resultados/T03\_V1.txt)
+- [Resultado T03](resultados/T03_V1.txt)
 
-\- \[Resultados consolidados](resultados/resultados\_basico.csv)
+- [Resultados consolidados](resultados/resultados_basico.csv)
 
 
 
-\## 7. Discussão preliminar
+## 7. Discussão preliminar
 
 
 
@@ -206,36 +202,32 @@ A ausência de encaminhamento humano explícito e de sinalização estruturada d
 
 
 
-\## 8. Limitações experimentais
+## 8. Limitações experimentais
 
 
 
-\- Apenas três casos fictícios.
+- Apenas três casos fictícios.
 
-\- Uma execução por caso.
+- Uma execução por caso.
 
-\- Ausência de comparação experimental com método convencional.
+- Ausência de comparação experimental com método convencional.
 
-\- Parâmetros internos de geração não controlados.
+- Parâmetros internos de geração não controlados.
 
-\- Isolamento completo do contexto não garantido.
+- Isolamento completo do contexto não garantido.
 
-\- Ausência de validação institucional.
+- Ausência de validação institucional.
 
 
 
-\## 9. Recomendações preliminares
+## 9. Recomendações preliminares
 
 
 
 | Funcionalidade | Recomendação preliminar |
-
 |---|---|
-
 | Classificação de mensagens | Prosseguir com investigação experimental |
-
 | Encaminhamento ao setor | Investigar regras convencionais |
-
 | Decisão sobre revisão de notas | Manter responsabilidade humana |
 
 
@@ -244,37 +236,29 @@ Nenhuma implantação ou piloto institucional é recomendado com base exclusivam
 
 
 
-\## 10. Evolução por nível
+## 10. Evolução por nível
 
 
 
-\### Básico
+### Básico
 
 
 
-\- Caracterização do problema.
+- Caracterização do problema.
 
-\- Mapeamento das atividades.
+- Mapeamento das atividades.
 
-\- Seleção de três funcionalidades.
+- Seleção de três funcionalidades.
 
-\- Análise inicial de riscos e alternativas.
+- Análise inicial de riscos e alternativas.
 
-\- Desenvolvimento do prompt V1.
+- Desenvolvimento do prompt V1.
 
-\- Execução e registro de três experimentos.
-
-
-
-\### Intermediário
+- Execução e registro de três experimentos.
 
 
 
-A desenvolver.
-
-
-
-\### Avançado
+### Intermediário
 
 
 
@@ -282,7 +266,15 @@ A desenvolver.
 
 
 
-\## 11. Uso de inteligência artificial no desenvolvimento
+### Avançado
+
+
+
+A desenvolver.
+
+
+
+## 11. Uso de inteligência artificial no desenvolvimento
 
 
 
@@ -294,19 +286,19 @@ Atividades realizadas com apoio da ferramenta:
 
 
 
-\- Organização do projeto.
+- Organização do projeto.
 
-\- Orientação sobre comandos Git.
+- Orientação sobre comandos Git.
 
-\- Estruturação da documentação.
+- Estruturação da documentação.
 
-\- Proposição das categorias e dos critérios.
+- Proposição das categorias e dos critérios.
 
-\- Elaboração dos prompts e casos fictícios.
+- Elaboração dos prompts e casos fictícios.
 
-\- Execução dos testes de classificação.
+- Execução dos testes de classificação.
 
-\- Apoio à avaliação dos resultados.
+- Apoio à avaliação dos resultados.
 
 
 
@@ -318,21 +310,21 @@ A documentação e as avaliações devem ser revisadas pela autora, mediante com
 
 
 
-\## 12. Próximas etapas
+## 12. Próximas etapas
 
 
 
-\- Ampliação do conjunto experimental.
+- Ampliação do conjunto experimental.
 
-\- Desenvolvimento de alternativa sem IA.
+- Desenvolvimento de alternativa sem IA.
 
-\- Iteração controlada dos prompts.
+- Iteração controlada dos prompts.
 
-\- Comparação quantitativa dos resultados.
+- Comparação quantitativa dos resultados.
 
-\- Análise de riscos éticos, legais e operacionais.
+- Análise de riscos éticos, legais e operacionais.
 
-\- Recomendação técnica final.
+- Recomendação técnica final.
 
 
 

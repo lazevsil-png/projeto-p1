@@ -1,8 +1,8 @@
-\# Análise de funcionalidades - P1
+# Análise de funcionalidades - P1
 
 
 
-\## 1. Caracterização do problema
+## 1. Caracterização do problema
 
 
 
@@ -18,29 +18,22 @@ A instituição pretende avaliar se a inteligência artificial pode reduzir o te
 
 
 
-\## 2. Mapeamento das atividades
+## 2. Mapeamento das atividades
 
 
 
 | Atividade | Natureza da tarefa | Risco preliminar |
-
 |---|---|---|
-
 | Classificação de mensagens | Interpretação de linguagem | Baixo a moderado |
-
 | Identificação de prioridade | Interpretação e aplicação de critérios | Moderado |
-
 | Encaminhamento ao setor | Aplicação de regras | Moderado |
-
 | Elaboração de respostas | Geração de texto e consulta | Moderado |
-
 | Envio automático de respostas | Consulta e execução | Moderado a alto |
-
 | Decisões acadêmicas e financeiras | Decisão de alto impacto | Alto |
 
 
 
-\## 3. Delimitação do estudo
+## 3. Delimitação do estudo
 
 
 
@@ -48,7 +41,7 @@ Foram selecionadas três funcionalidades para análise aprofundada:
 
 
 
-\### F01 - Classificação de mensagens
+### F01 - Classificação de mensagens
 
 
 
@@ -56,7 +49,7 @@ Representa uma tarefa de interpretação de linguagem natural, potencialmente ad
 
 
 
-\### F02 - Encaminhamento ao setor responsável
+### F02 - Encaminhamento ao setor responsável
 
 
 
@@ -64,7 +57,7 @@ Representa uma tarefa que pode ser executada por regras convencionais, sem neces
 
 
 
-\### F03 - Decisões sobre revisão de notas
+### F03 - Decisões sobre revisão de notas
 
 
 
@@ -72,7 +65,7 @@ Representa uma atividade de alto impacto acadêmico, que exige responsabilidade 
 
 
 
-\## 4. Pergunta de investigação
+## 4. Pergunta de investigação
 
 
 
@@ -80,7 +73,7 @@ Em quais funcionalidades do atendimento acadêmico o uso de modelos de linguagem
 
 
 
-\## 5. Hipóteses iniciais
+## 5. Hipóteses iniciais
 
 
 
@@ -96,19 +89,19 @@ H3: A decisão final sobre revisão de notas deve permanecer sob responsabilidad
 
 
 
-\## 6. Limitações do estudo
+## 6. Limitações do estudo
 
 
 
-\- Utilização exclusiva de mensagens fictícias.
+- Utilização exclusiva de mensagens fictícias.
 
-\- Ausência de integração com sistemas acadêmicos reais.
+- Ausência de integração com sistemas acadêmicos reais.
 
-\- Ausência de implantação institucional.
+- Ausência de implantação institucional.
 
-\- Avaliação experimental em ambiente controlado.
+- Avaliação experimental em ambiente controlado.
 
-\- Resultados limitados aos modelos, configurações e casos testados.
+- Resultados limitados aos modelos, configurações e casos testados.
 
 
 
@@ -116,105 +109,98 @@ As hipóteses e classificações de risco apresentadas são preliminares e dever
 
 
 
-\## 7. Análise detalhada das funcionalidades
+## 7. Análise detalhada das funcionalidades
 
 
 
-\### 7.1. F01 - Classificação de mensagens
+### 7.1. F01 - Classificação de mensagens
 
 
 
-\- Objetivo: identificar os assuntos presentes nas solicitações dos estudantes.
+- Objetivo: identificar os assuntos presentes nas solicitações dos estudantes.
 
-\- Entrada: mensagem textual fictícia.
+- Entrada: mensagem textual fictícia.
 
-\- Saída esperada: categoria ou conjunto de categorias relacionadas à mensagem.
+- Saída esperada: categoria ou conjunto de categorias relacionadas à mensagem.
 
-\- Adequação ao LLM: potencialmente adequada, devido à capacidade de interpretação da linguagem natural.
+- Adequação ao LLM: potencialmente adequada, devido à capacidade de interpretação da linguagem natural.
 
-\- Possíveis erros: classificação incorreta, interpretação equivocada de ambiguidades e omissão de assuntos secundários.
+- Possíveis erros: classificação incorreta, interpretação equivocada de ambiguidades e omissão de assuntos secundários.
 
-\- Impacto dos erros: encaminhamento inadequado e atraso no atendimento.
+- Impacto dos erros: encaminhamento inadequado e atraso no atendimento.
 
-\- Alternativa sem IA: classificação por palavras-chave ou formulário estruturado.
+- Alternativa sem IA: classificação por palavras-chave ou formulário estruturado.
 
-\- Revisão humana: necessária em casos ambíguos, incompletos ou de alto impacto.
+- Revisão humana: necessária em casos ambíguos, incompletos ou de alto impacto.
 
-\- Recomendação preliminar: investigar experimentalmente o uso de LLM.
-
-
-
-\### 7.2. F02 - Encaminhamento ao setor responsável
+- Recomendação preliminar: investigar experimentalmente o uso de LLM.
 
 
 
-\- Objetivo: direcionar a solicitação ao setor competente.
-
-\- Entrada: categoria previamente identificada.
-
-\- Saída esperada: identificação do setor responsável.
-
-\- Adequação ao LLM: potencialmente desnecessária quando existem regras institucionais claras.
-
-\- Possíveis erros: indicação de setor incorreto ou inexistente.
-
-\- Impacto dos erros: retrabalho e aumento do tempo de atendimento.
-
-\- Alternativa sem IA: tabela de correspondência entre categorias e setores.
-
-\- Revisão humana: necessária quando houver conflitos entre categorias ou ausência de regra definida.
-
-\- Recomendação preliminar: utilizar regras convencionais, sujeitas à validação.
+### 7.2. F02 - Encaminhamento ao setor responsável
 
 
 
-\### 7.3. F03 - Decisões sobre revisão de notas
+- Objetivo: direcionar a solicitação ao setor competente.
+
+- Entrada: categoria previamente identificada.
+
+- Saída esperada: identificação do setor responsável.
+
+- Adequação ao LLM: potencialmente desnecessária quando existem regras institucionais claras.
+
+- Possíveis erros: indicação de setor incorreto ou inexistente.
+
+- Impacto dos erros: retrabalho e aumento do tempo de atendimento.
+
+- Alternativa sem IA: tabela de correspondência entre categorias e setores.
+
+- Revisão humana: necessária quando houver conflitos entre categorias ou ausência de regra definida.
+
+- Recomendação preliminar: utilizar regras convencionais, sujeitas à validação.
 
 
 
-\- Objetivo: analisar solicitações de revisão de resultados acadêmicos.
-
-\- Entrada: solicitação do estudante e documentação acadêmica pertinente.
-
-\- Saída esperada: decisão fundamentada pela autoridade acadêmica competente.
-
-\- Adequação ao LLM: inadequada para decisões autônomas de alto impacto.
-
-\- Possíveis erros: interpretação incorreta de regulamentos, invenção de informações, tratamento desigual e decisões sem fundamentação.
-
-\- Impacto dos erros: prejuízo acadêmico, violação de direitos e contestação institucional.
-
-\- Alternativa sem IA: procedimento formal de revisão conduzido pelo responsável acadêmico.
-
-\- Revisão humana: obrigatória para qualquer decisão.
-
-\- Recomendação preliminar: não delegar a decisão final ao LLM.
+### 7.3. F03 - Decisões sobre revisão de notas
 
 
 
-\## 8. Comparação preliminar das alternativas
+- Objetivo: analisar solicitações de revisão de resultados acadêmicos.
+
+- Entrada: solicitação do estudante e documentação acadêmica pertinente.
+
+- Saída esperada: decisão fundamentada pela autoridade acadêmica competente.
+
+- Adequação ao LLM: inadequada para decisões autônomas de alto impacto.
+
+- Possíveis erros: interpretação incorreta de regulamentos, invenção de informações, tratamento desigual e decisões sem fundamentação.
+
+- Impacto dos erros: prejuízo acadêmico, violação de direitos e contestação institucional.
+
+- Alternativa sem IA: procedimento formal de revisão conduzido pelo responsável acadêmico.
+
+- Revisão humana: obrigatória para qualquer decisão.
+
+- Recomendação preliminar: não delegar a decisão final ao LLM.
+
+
+
+## 8. Comparação preliminar das alternativas
 
 
 
 | Critério | F01 - Classificação | F02 - Encaminhamento | F03 - Revisão de notas |
-
 |---|---|---|---|
-
 | Interpretação de linguagem | Alta | Baixa após classificação | Alta |
-
 | Aplicação de regras | Parcial | Alta | Alta |
-
 | Necessidade de decisão humana | Condicional | Condicional | Obrigatória |
-
 | Impacto potencial do erro | Moderado | Moderado | Alto |
-
 | Alternativa convencional | Palavras-chave ou formulário | Tabela de regras | Processo humano |
-
 | Uso preliminar de LLM | Investigar | Potencialmente desnecessário | Não delegar decisão |
 
 
 
-\## 9. Direcionamento experimental
+## 9. Direcionamento experimental
 
 
 
