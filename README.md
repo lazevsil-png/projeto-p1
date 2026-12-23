@@ -89,13 +89,9 @@ Avaliar os benefícios, limitações e riscos da utilização de inteligência a
 
 
 | Teste | Situação | Pontuação |
-
 |---|---|---|
-
 | T01 | Mensagem simples | 4/4 |
-
 | T02 | Múltiplos assuntos | 4/4 |
-
 | T03 | Alto impacto | 4/4 |
 
 
