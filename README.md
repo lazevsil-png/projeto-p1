@@ -1,22 +1,22 @@
-\# P1 - Análise de Viabilidade de Inteligência Artificial
+# P1 - Análise de Viabilidade de Inteligência Artificial
 
 
 
-\## Identificação
+## Identificação
 
 
 
-\- Autora: Larissa Silva de Azevedo
+- Autora: Larissa Silva de Azevedo
 
-\- Programa: Hardware BR - SOFTEX
+- Programa: Hardware BR - SOFTEX
 
-\- Curso: Sistemas Agentes
+- Curso: Sistemas Agentes
 
-\- Projeto: P1 - Análise de Viabilidade
+- Projeto: P1 - Análise de Viabilidade
 
 
 
-\## Contexto
+## Contexto
 
 
 
@@ -28,7 +28,7 @@ O projeto investiga a viabilidade da utilização de modelos de linguagem (LLMs)
 
 
 
-\## Objetivo
+## Objetivo
 
 
 
@@ -36,55 +36,55 @@ Avaliar os benefícios, limitações e riscos da utilização de inteligência a
 
 
 
-\## Funcionalidades investigadas
+## Funcionalidades investigadas
 
 
 
-1\. Classificação de mensagens por assunto.
+1. Classificação de mensagens por assunto.
 
-2\. Encaminhamento ao setor responsável.
+2. Encaminhamento ao setor responsável.
 
-3\. Decisões relacionadas à revisão de notas.
-
-
-
-\## Metodologia
+3. Decisões relacionadas à revisão de notas.
 
 
 
-\- Análise das funcionalidades.
-
-\- Desenvolvimento e iteração de prompts.
-
-\- Testes com mensagens fictícias.
-
-\- Comparação entre soluções com e sem IA.
-
-\- Avaliação de desempenho e limitações.
-
-\- Análise de riscos éticos, operacionais e LGPD.
-
-\- Elaboração de recomendação técnica.
+## Metodologia
 
 
 
-\## Estrutura do repositório
+- Análise das funcionalidades.
+
+- Desenvolvimento e iteração de prompts.
+
+- Testes com mensagens fictícias.
+
+- Comparação entre soluções com e sem IA.
+
+- Avaliação de desempenho e limitações.
+
+- Análise de riscos éticos, operacionais e LGPD.
+
+- Elaboração de recomendação técnica.
 
 
 
-\- docs/: documentação técnica.
-
-\- prompts/: versões dos prompts.
-
-\- dados/: casos de teste fictícios.
-
-\- resultados/: registros e análises experimentais.
-
-\- src/: pasta reservada para scripts auxiliares.
+## Estrutura do repositório
 
 
 
-\## Resultados preliminares
+- docs/: documentação técnica.
+
+- prompts/: versões dos prompts.
+
+- dados/: casos de teste fictícios.
+
+- resultados/: registros e análises experimentais.
+
+- src/: pasta reservada para scripts auxiliares.
+
+
+
+## Resultados preliminares
 
 
 
@@ -112,17 +112,17 @@ Os resultados são preliminares e não demonstram superioridade sobre métodos c
 
 
 
-\## Ferramentas utilizadas
+## Ferramentas utilizadas
 
 
 
-\- ChatGPT - GPT-6.2, modo Instantânea.
+- ChatGPT - GPT-6.2, modo Instantânea.
 
-\- Git.
+- Git.
 
-\- Prompt de Comando do Windows.
+- Prompt de Comando do Windows.
 
-\- Bloco de Notas.
+- Bloco de Notas.
 
 
 
@@ -130,27 +130,27 @@ Ferramentas previstas para as próximas etapas:
 
 
 
-\- GitHub.
+- GitHub.
 
-\- Python, quando necessário.
-
-
-
-\## Reprodução dos experimentos
+- Python, quando necessário.
 
 
 
-1\. Consultar o arquivo prompts/prompt\_v1.txt.
+## Reprodução dos experimentos
 
-2\. Selecionar uma mensagem do arquivo dados/casos\_teste\_basico.csv.
 
-3\. Substituir o campo de mensagem no prompt.
 
-4\. Executar em uma nova conversa temporária do ChatGPT.
+1. Consultar o arquivo prompts/prompt_v1.txt.
 
-5\. Registrar a resposta original.
+2. Selecionar uma mensagem do arquivo dados/casos_teste_basico.csv.
 
-6\. Avaliar conforme os critérios do memorando técnico.
+3. Substituir o campo de mensagem no prompt.
+
+4. Executar em uma nova conversa temporária do ChatGPT.
+
+5. Registrar a resposta original.
+
+6. Avaliar conforme os critérios do memorando técnico.
 
 
 
@@ -160,35 +160,35 @@ A reprodução está sujeita à disponibilidade do modelo,
 
 
 
-\## Documentação e evidências
+## Documentação e evidências
 
 
 
-\- \[Memorando técnico](MEMORANDO\_TECNICO.md)
+- [Memorando técnico](MEMORANDO_TECNICO.md)
 
-\- \[Análise de funcionalidades](docs/analise\_funcionalidades.md)
+- [Análise de funcionalidades](docs/analise_funcionalidades.md)
 
-\- \[Prompt V1](prompts/prompt\_v1.txt)
+- [Prompt V1](prompts/prompt_v1.txt)
 
-\- \[Casos de teste](dados/casos\_teste\_basico.csv)
+- [Casos de teste](dados/casos_teste_basico.csv)
 
-\- \[Resultados consolidados](resultados/resultados\_basico.csv)
-
-
-
-\## Etapas do projeto
+- [Resultados consolidados](resultados/resultados_basico.csv)
 
 
 
-\- \[x] Nível Básico
-
-\- \[ ] Nível Intermediário
-
-\- \[ ] Nível Avançado
+## Etapas do projeto
 
 
 
-\## Vídeo de apresentação
+- [x] Nível Básico
+
+- [ ] Nível Intermediário
+
+- [ ] Nível Avançado
+
+
+
+## Vídeo de apresentação
 
 
 
@@ -196,7 +196,7 @@ A desenvolver após a conclusão dos três níveis.
 
 
 
-\## Status
+## Status
 
 
 
