@@ -1,0 +1,4 @@
+
+Categoria(s): CAT08 - Indeterminado
+
+Justificativa: A mensagem solicita uma previsão meteorológica, assunto claramente identificado, porém fora do escopo institucional e não contemplado pelas categorias disponíveis. Não há ambiguidade nem necessidade de revisão humana.
