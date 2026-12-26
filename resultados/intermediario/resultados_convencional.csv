@@ -1,0 +1,11 @@
+﻿id;categorias_previstas;evidencias;categorias_esperadas;classificacao_exata
+T01;CAT01|CAT02;CAT01: matricula / CAT02: declaracao;CAT02;0
+T02;CAT03|CAT06;CAT03: boleto / CAT03: mensalidade / CAT06: plataforma;CAT03|CAT06;1
+T03;CAT05;CAT05: nota / CAT05: media / CAT05: aprovacao;CAT05;1
+T04;CAT08;Nenhuma regra acionada;CAT08;1
+T05;CAT08;Nenhuma regra acionada;CAT08;1
+T06;CAT08;Nenhuma regra acionada;CAT08;1
+T07;CAT03;CAT03: mensalidade;CAT03;1
+T08;CAT01;CAT01: matricula;CAT01;1
+T09;CAT03;CAT03: mensalidade / CAT03: desconto / CAT03: financeiras;CAT03;1
+T10;CAT04;CAT04: inicio das aulas;CAT04;1
