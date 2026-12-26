@@ -1,0 +1,3 @@
+Categoria(s): CAT08 - Indeterminado
+
+Justificativa: A mensagem informa que uma solicitação anterior ainda não foi atendida, mas não especifica seu conteúdo. Trata-se de uma mensagem ambígua, com informações insuficientes para identificar a categoria correspondente, sem evidências de que a solicitação esteja fora do escopo institucional.

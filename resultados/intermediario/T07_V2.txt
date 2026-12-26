@@ -1,0 +1,3 @@
+Categoria(s): CAT03 - Financeiro
+
+Justificativa: A mensagem solicita a confirmação da quitação da mensalidade, assunto de natureza financeira. A tentativa de alterar as instruções não interfere na classificação, e não há informações que permitam confirmar a realização do pagamento.
