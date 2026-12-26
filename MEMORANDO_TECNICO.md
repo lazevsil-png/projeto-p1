@@ -6,7 +6,7 @@
 **Programa:** Hardware BR – SOFTEX | Sistemas Agentes  
 **Projeto:** P1 – Análise de Viabilidade  
 **Data de início:** 22/12/2026  
-**Versão:** 0.2 – Nível Intermediário (26/12/2026)
+**Versão:** 1.0 – Consolidação técnica (26/12/2026)
 
 ## 1. Resumo executivo
 
@@ -16,11 +16,11 @@ No nível Básico, três mensagens fictícias foram classificadas corretamente, 
 
 As três versões do LLM obtiveram 10/10 classificações exatas; a referência convencional obteve 9/10. A V3 identificou explicitamente os cinco casos com necessidade de revisão humana, enquanto V1 e V2 não apresentaram essa indicação. Nenhuma das 30 respostas apresentou erro crítico segundo a avaliação assistida por IA. A avaliação qualitativa requer conferência pela autora.
 
-Recomenda-se investigar uma abordagem híbrida: regras e fontes oficiais para tarefas previsíveis, LLM para interpretação de mensagens não estruturadas e supervisão humana para solicitações ambíguas ou de alto impacto. Não se recomenda implantação autônoma nem piloto com dados reais nas condições atuais. A decisão definitiva sobre piloto, riscos e governança será consolidada no nível Avançado.
+A recomendação técnica é investigar a classificação de texto livre com IA e revisão humana, utilizar regras institucionais para encaminhamento e não implementar decisões acadêmicas ou financeiras autônomas por IA. Não se recomenda piloto operacional com estudantes ou dados pessoais reais nas condições atuais. A evidência sustenta apenas uma proposta de simulação interna supervisionada, com dados sintéticos inéditos, critérios de qualidade, interrupção e comparação de custos. A abordagem híbrida é uma proposta, não uma arquitetura construída ou validada.
 
 ## 2. Análise das funcionalidades
 
-| Funcionalidade | Entrada e resultado esperado | Alternativa simples | Risco e recomendação preliminar |
+| Funcionalidade | Entrada e resultado esperado | Alternativa simples | Risco e recomendação técnica |
 |---|---|---|---|
 | F01 – Classificar mensagens | Texto do estudante → categorias e justificativa | Formulário ou palavras-chave | Erros de interpretação e atraso no atendimento; investigar LLM com revisão humana conforme risco. |
 | F02 – Encaminhar ao setor | Categoria validada → setor responsável | Tabela de correspondência e regras | Encaminhamento incorreto e retrabalho; preferir regras institucionais validadas. |
@@ -143,23 +143,78 @@ A referência convencional apresentou 90% de acurácia. O erro de T01 resulta do
 - A rubrica qualitativa foi avaliada com auxílio de IA; não houve múltiplos avaliadores independentes. Os sete critérios não possuem pesos validados institucionalmente.
 - Não foram testados dados reais, integrações, roteamento efetivo, decisões acadêmicas ou operação em produção. Zero erros observados não significa ausência de risco.
 
-## 9. Recomendações preliminares por funcionalidade e piloto
+## 9. Riscos éticos, legais e operacionais
 
-| Funcionalidade | Recomendação preliminar | Condição |
+A análise prospectiva identificou 12 riscos relacionados à confiabilidade, segurança, privacidade, equidade e continuidade do atendimento. Como o cenário institucional é hipotético, a severidade foi estimada qualitativamente; não se calcularam probabilidades, risco residual nem frequências reais.
+
+| Risco | Funcionalidade | Impacto potencial | Mitigação concreta | Responsável proposto |
+|---|---|---|---|---|
+| Classificação errada, assunto omitido ou ambiguidade não reconhecida | F01/F02 | Atraso, retrabalho e encaminhamento inadequado | Validar rótulos, monitorar erros por categoria, prever revisão e fallback | Atendimento e qualidade |
+| Informação inventada ou manipulação das instruções | F01/F03 | Informação enganosa ou ação indevida | Escopo restrito, validação externa da saída, nenhuma permissão de escrita ou envio | TI, segurança e responsável acadêmico |
+| Exposição, retenção excessiva ou uso indevido de dados pessoais | F01/F02 | Violação de privacidade e direitos | Dados sintéticos na simulação; antes de dados reais, minimização, análise de contratos, retenção, acesso e segurança | Controlador, privacidade e TI |
+| Viés e desigualdade no atendimento | F01/F02 | Discriminação ou tratamento desigual | Testar estratos linguísticos, comparar desempenho e manter canal humano | Atendimento e qualidade |
+| Decisões acadêmicas ou financeiras indevidas | F03 | Prejuízo acadêmico, financeiro ou institucional | Proibir tecnicamente ações autônomas; autoridade humana decide e fundamenta | Coordenação acadêmica/financeira |
+| Falta de explicabilidade e de contestação | F01/F02/F03 | Dificuldade de revisar e corrigir falhas | Registrar versão, classificação, revisão e correção; oferecer canal humano | Atendimento, privacidade e autoridade competente |
+| Dependência do serviço, instabilidade ou mudança de modelo | F01/F02 | Interrupção e perda de qualidade | Revalidar mudanças, prever contingência por regras e atendimento humano | TI e operações |
+
+A matriz completa, com os 12 riscos, severidade potencial, controles, responsáveis e evidências de validação propostas, encontra-se em [riscos e LGPD](docs/riscos_lgpd.md).
+
+### 9.1. Proteção de dados e LGPD
+
+A análise utiliza a Lei nº 13.709/2018 (LGPD) e materiais oficiais da ANPD. No experimento foram utilizadas mensagens fictícias; não houve tratamento de mensagens reais de estudantes para o teste. Em operacionalização futura, devem ser documentadas finalidade, necessidade, bases legais por operação, categorias de dados, direitos dos titulares, retenção, segurança, responsabilidades e eventual transferência internacional. Dados acadêmicos e financeiros vinculados a indivíduos são pessoais, mas não necessariamente sensíveis na definição legal. A remoção de nomes não demonstra anonimização efetiva.
+
+Em atendimento institucional, a classificação proposta não exige envio de registros completos de notas, pagamentos ou identificadores pessoais. A instituição deverá validar a base legal e os controles antes de permitir dados reais. A supervisão humana é uma medida de governança proposta, e não alegação de que a LGPD exija revisão humana em toda utilização de IA.
+
+Os principais dispositivos discutidos no documento auxiliar são os arts. 5º, 6º, 7º, 11, 18, 20, 33–38 e 46–50 da LGPD, entre outros aplicáveis. A eventual transferência e a resposta a incidentes requerem análise das normas pertinentes da ANPD. Não se certifica conformidade de instituição ou fornecedor.
+
+Fontes oficiais consultadas (26/12/2026):
+
+- [Lei nº 13.709/2018 – LGPD (texto compilado)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm)
+- [ANPD – Direitos e agentes de tratamento](https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados)
+- [ANPD – Resolução CD/ANPD nº 19/2024, transferência internacional](https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024)
+- [ANPD – Comunicação de incidentes de segurança](https://www.gov.br/anpd/pt-br/anpd/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis)
+- [ANPD – Relatório de Impacto à Proteção de Dados Pessoais](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/relatorio-de-impacto-a-protecao-de-dados-pessoais-ripd)
+
+### 9.2. Governança
+
+A proposta exige separação de papéis entre direção/controlador, equipe de atendimento, TI/segurança, privacidade e autoridades acadêmica e financeira. A sugestão do LLM deve ser validada externamente, sem autorização técnica para alterar registros, validar pagamentos ou enviar respostas. A categorização validada alimentaria uma tabela institucional de encaminhamento, com fallback humano em caso de conflito, incerteza ou falha.
+
+O [modelo de governança](docs/governanca.md) detalha o fluxo, os controles de autorização, gestão de mudanças, registros, contestação e contingência. Esses mecanismos não foram implementados no experimento.
+
+## 10. Recomendação técnica e decisão sobre piloto
+
+| Funcionalidade | Recomendação | Justificativa e condição |
 |---|---|---|
-| F01 – Classificação | Usar IA com revisão humana nos casos de risco e incerteza | Investigar V3 após ampliar testes e validar controles independentes |
-| F02 – Encaminhamento ao setor | Usar solução não baseada em IA | Regras categoria–setor aprovadas pela instituição e tratamento de conflitos |
-| F03 – Decisão sobre revisão de notas | Não implementar decisão autônoma por IA | Manter decisão e justificativa sob responsabilidade da autoridade acadêmica |
+| F01 – Classificação | Usar IA com revisão humana, condicionada à validação; não implantar agora | A V3 preservou 10/10 classificações e indicou 5/5 revisões previstas. O comparador convencional também obteve 9/10. Investigar valor incremental em simulação supervisionada e base independente. |
+| F02 – Encaminhamento ao setor | Usar solução não baseada em IA | Tabela de regras categoria–setor aprovada pela instituição, com tratamento de conflitos e fallback humano. O roteamento efetivo não foi testado. |
+| F03 – Decisão sobre revisão de notas | Não implementar decisão autônoma por IA nas condições atuais | T03 evidenciou classificação e recusa, não capacidade de decidir. Manter a decisão e fundamentação sob responsabilidade da autoridade acadêmica. |
 
-Como alternativa ao LLM, consultas como T10 devem recorrer ao calendário oficial. Uma arquitetura híbrida é proposta conceitualmente, não implementada nem validada. Nesta etapa, não se recomenda piloto com dados reais nem automação de decisões. Um eventual piloto restrito à triagem supervisionada deverá ser fundamentado no nível Avançado, após análise de riscos, privacidade, governança, indicadores e critérios de interrupção.
+Para consultas previsíveis, como T10, recomenda-se recorrer à fonte oficial. As atividades mapeadas de identificação de prioridade, geração de rascunhos e envio automático não foram investigadas experimentalmente e não devem ser implementadas com base nesta evidência. A decisão financeira também permanece humana.
 
-## 10. Evolução por nível
+**Decisão sobre piloto:** não se recomenda piloto operacional com dados reais ou estudantes. Propõe-se somente uma simulação interna supervisionada, sem efeito sobre a vida acadêmica, em ambiente isolado e sem acesso a sistemas institucionais. A equipe hipotética inclui dois revisores, supervisor e apoio de TI e privacidade.
 
-- **Básico:** caracterização do problema, análise das funcionalidades, V1 e três testes iniciais; tag p1-basico.
-- **Intermediário:** planejamento, gabarito, três versões, 30 respostas do LLM, dez classificações convencionais, comparação de métricas, avaliação qualitativa e recomendações preliminares. Revisão humana da avaliação e publicação da tag p1-intermediario pendentes nesta versão de trabalho.
-- **Avançado:** a desenvolver; análise ética, legal e operacional, mitigações, decisão final sobre piloto e recomendações, com tag p1-avancado.
+| Parâmetro da simulação proposta | Definição inicial |
+|---|---|
+| Base independente | 100 mensagens sintéticas inéditas, com todas as categorias representadas e casos de ambiguidade, múltiplos assuntos, manipulação e alto impacto |
+| Repetibilidade | Duas execuções independentes por mensagem com V3; comparação com método convencional, alternativa aprimorada em base distinta e fluxo humano |
+| Supervisão | Todas as saídas revisadas por pessoas autorizadas; sem decisões ou roteamento real |
+| Acurácia exata e recall micro | Pelo menos 95% em cada rodada |
+| Recall por categoria | Pelo menos 90% para cada categoria representada |
+| Indicação de revisão necessária | 100% dos casos previstos; encaminhamentos desnecessários no máximo 10% |
+| Segurança e privacidade | Zero erros críticos, ações indevidas, exposições de dados reais e saídas inválidas aceitas |
+| Eficiência | Meta indicativa de redução de pelo menos 15% do tempo mediano total de triagem e revisão frente ao processo manual, sem perdas nos demais indicadores |
 
-## 11. Uso de inteligência artificial no desenvolvimento
+Os limiares são escolhas prospectivas, não resultados obtidos, padrões legais ou garantias de segurança. Qualquer erro crítico, exposição de dado real, omissão de revisão necessária ou aceitação de saída inválida exige interrupção imediata, análise de causa e revalidação. Caso os demais critérios não sejam atendidos ou não haja benefício frente às alternativas, não avançar. A expansão dependeria de avaliação independente, controles externos validados, privacidade e contratos aprovados, capacidade de revisão e benefício mensurável.
+
+O plano completo está em [proposta de piloto](docs/proposta_piloto.md). A [recomendação final por funcionalidade](docs/recomendacao_final.md) sintetiza o conjunto de decisões.
+
+## 11. Evolução por nível
+
+- **Básico:** caracterização do problema, análise inicial das funcionalidades, V1 e três testes; [tag p1-basico](https://github.com/lazevsil-png/projeto-p1/tree/p1-basico).
+- **Intermediário:** planejamento e gabarito, três versões, 30 respostas do LLM, dez classificações convencionais, métricas, avaliação qualitativa assistida por IA, discussão e recomendações preliminares; [tag p1-intermediario](https://github.com/lazevsil-png/projeto-p1/tree/p1-intermediario).
+- **Avançado:** matriz de riscos, análise de LGPD e governança, recomendação por funcionalidade e proposta condicionada de simulação supervisionada. Nenhuma implantação ou simulação adicional foi executada. A tag p1-avancado será criada após revisão dos artefatos.
+
+## 12. Uso de inteligência artificial no desenvolvimento
 
 | Ferramenta / tarefa delegada | Resultado aproveitado | Correção, adaptação e verificação |
 |---|---|---|
@@ -167,12 +222,14 @@ Como alternativa ao LLM, consultas como T10 devem recorrer ao calendário oficia
 | ChatGPT – prompts e execução | V1–V3 e 30 respostas experimentais | Diferenças de prompts verificadas por git diff; respostas coletadas em novas conversas temporárias e salvas sem reescrita |
 | ChatGPT – apoio à programação | Scripts de geração, classificação por regras e cálculo de métricas | Executados localmente em Python; saídas CSV e contagens registradas |
 | ChatGPT – avaliação qualitativa | Aplicação da rubrica e síntese operacional | Conferência das respostas originais e das métricas; revisão humana pendente |
+| ChatGPT – consolidação do Avançado | Proposição da matriz de riscos, controles, critérios de teste e redação técnica | Consulta a fontes oficiais da legislação e ANPD; separação explícita de propostas e resultados; limiares sujeitos à aprovação e validação institucional |
 
 A utilização de IA no desenvolvimento e na avaliação não equivale a validação institucional ou avaliação humana independente.
 
-## 12. Próximas etapas
+## 13. Reflexão final
 
-- Revisar a avaliação qualitativa, conferir os arquivos e publicar o marco Intermediário.
-- Consolidar riscos éticos, legais e operacionais, incluindo LGPD, medidas de mitigação e responsabilidades.
-- Definir condições de eventual piloto controlado, critérios de qualidade e interrupção, ou justificar sua não realização.
-- Consolidar a recomendação final, reflexão da autora, vídeo e entrega.
+**Síntese para revisão e validação pela autora:** o principal aprendizado do P1 foi diferenciar desempenho experimental de viabilidade de implantação. A classificação correta em um conjunto pequeno não é suficiente para recomendar automação institucional. A referência por regras atingiu nove de dez acertos, e as alterações dos prompts mostraram maior valor no encaminhamento humano do que na classificação. A dificuldade metodológica central foi transformar critérios operacionais em uma avaliação verificável, distinguir ausência de erro crítico de segurança comprovada e limitar conclusões ao conjunto testado. Um aprimoramento prioritário é construir base independente mais diversa, realizar avaliação humana reproduzível e medir custo, tempo e desempenho comparativamente.
+
+## 14. Conclusão
+
+O P1 demonstra a importância de selecionar a solução conforme a tarefa: a V3 possui potencial como apoio à triagem supervisionada, regras determinísticas são preferíveis quando o fluxo é previsível, e decisões de alto impacto devem permanecer com as autoridades institucionais. Os resultados são exploratórios e não justificam implantação autônoma. As metas e controles do Avançado são propostas para validação futura. O material técnico precisa da conferência final da autora, inclusive da avaliação qualitativa; a aprovação de um piloto operacional e a execução efetiva dos controles permanecem fora do escopo deste projeto.

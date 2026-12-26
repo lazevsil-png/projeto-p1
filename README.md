@@ -19,7 +19,15 @@ No nível Básico, foram classificados corretamente três casos fictícios (12/1
 
 A V3 preservou a classificação e melhorou a indicação de revisão humana. As regras convencionais também apresentaram bom desempenho. Os resultados são exploratórios, baseados em dez mensagens fictícias, e não validam implantação institucional. A rubrica qualitativa foi aplicada com apoio de IA e requer revisão humana da autora.
 
-**Recomendação preliminar:** investigar triagem híbrida, com regras convencionais, LLM supervisionado e decisão humana nos casos de alto impacto.
+## Recomendação técnica
+
+| Funcionalidade | Decisão |
+|---|---|
+| Classificação de mensagens | Investigar IA com revisão humana; sem implantação atual |
+| Encaminhamento ao setor responsável | Usar solução convencional baseada em regras validadas |
+| Decisões sobre revisão de notas | Não implementar decisão autônoma por IA |
+
+Propõe-se somente uma simulação interna supervisionada com dados sintéticos inéditos. Não foram implementados controles operacionais nem executado piloto institucional. Qualquer expansão depende de validação independente, proteção de dados, segurança e benefício mensurável frente a alternativas.
 
 ## Documentação
 
@@ -29,6 +37,10 @@ A V3 preservou a classificação e melhorou a indicação de revisão humana. As
 - [Critérios de avaliação](docs/criterios_avaliacao.md)
 - [Hipóteses experimentais](docs/hipoteses_intermediario.md)
 - [Análise comparativa](docs/analise_comparativa.md)
+- [Riscos e LGPD](docs/riscos_lgpd.md)
+- [Governança](docs/governanca.md)
+- [Proposta de piloto](docs/proposta_piloto.md)
+- [Recomendação final](docs/recomendacao_final.md)
 
 ## Estrutura do repositório
 
@@ -65,6 +77,9 @@ As respostas do LLM podem variar; a reprodução está sujeita à disponibilidad
 ## Evolução
 
 - [x] Nível Básico — [p1-basico](https://github.com/lazevsil-png/projeto-p1/tree/p1-basico)
-- [ ] Nível Intermediário — resultados consolidados; revisão e tag pendentes.
-- [ ] Nível Avançado — riscos, governança, piloto e recomendação final.
-- [ ] Vídeo de apresentação — após a conclusão dos três níveis.
+- [x] Nível Intermediário — [p1-intermediario](https://github.com/lazevsil-png/projeto-p1/tree/p1-intermediario)
+- [ ] Nível Avançado — documentação técnica consolidada; revisão final e tag p1-avancado pendentes.
+
+## Vídeo de apresentação
+
+Link a inserir após a gravação e publicação não listada no YouTube. A entrega final inclui o vídeo e a versão correspondente do repositório.
