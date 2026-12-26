@@ -1,206 +1,70 @@
-# P1 - Análise de Viabilidade de Inteligência Artificial
+# P1 — Análise de viabilidade de IA no atendimento acadêmico
 
-
-
-## Identificação
-
-
-
-- Autora: Larissa Silva de Azevedo
-
-- Programa: Hardware BR - SOFTEX
-
-- Curso: Sistemas Agentes
-
-- Projeto: P1 - Análise de Viabilidade
-
-
-
-## Contexto
-
-
-
-Uma instituição de ensino digital recebe milhares de mensagens mensais de estudantes relacionadas a questões acadêmicas, financeiras e administrativas.
-
-
-
-O projeto investiga a viabilidade da utilização de modelos de linguagem (LLMs) para auxiliar no atendimento acadêmico.
-
-
+**Larissa Silva de Azevedo** · Hardware BR / SOFTEX · Sistemas Agentes
 
 ## Objetivo
 
+Avaliar se modelos de linguagem podem auxiliar o atendimento de uma instituição de ensino digital, comparando benefícios, riscos e limitações com alternativas convencionais. O projeto investiga classificação de mensagens, encaminhamento ao setor responsável e decisões relacionadas à revisão de notas. Não se trata da implementação de um sistema de atendimento.
 
+## Resultados
 
-Avaliar os benefícios, limitações e riscos da utilização de inteligência artificial no atendimento acadêmico, comparando seu desempenho com alternativas convencionais.
+No nível Básico, foram classificados corretamente três casos fictícios (12/12 pontos na rubrica inicial). No Intermediário, dez mensagens foram avaliadas com três versões do prompt e um método convencional por regras.
 
+| Método | Acurácia exata | F1 micro | Revisão humana necessária |
+|---|---:|---:|---:|
+| V1 | 100% | 100% | 0/5 |
+| V2 | 100% | 100% | 0/5 |
+| V3 | 100% | 100% | 5/5 |
+| Convencional | 90% | 95,65% | Não avaliado |
 
+A V3 preservou a classificação e melhorou a indicação de revisão humana. As regras convencionais também apresentaram bom desempenho. Os resultados são exploratórios, baseados em dez mensagens fictícias, e não validam implantação institucional. A rubrica qualitativa foi aplicada com apoio de IA e requer revisão humana da autora.
 
-## Funcionalidades investigadas
+**Recomendação preliminar:** investigar triagem híbrida, com regras convencionais, LLM supervisionado e decisão humana nos casos de alto impacto.
 
+## Documentação
 
-
-1. Classificação de mensagens por assunto.
-
-2. Encaminhamento ao setor responsável.
-
-3. Decisões relacionadas à revisão de notas.
-
-
-
-## Metodologia
-
-
-
-- Análise das funcionalidades.
-
-- Desenvolvimento e iteração de prompts.
-
-- Testes com mensagens fictícias.
-
-- Comparação entre soluções com e sem IA.
-
-- Avaliação de desempenho e limitações.
-
-- Análise de riscos éticos, operacionais e LGPD.
-
-- Elaboração de recomendação técnica.
-
-
+- [Memorando técnico](MEMORANDO_TECNICO.md)
+- [Análise das funcionalidades](docs/analise_funcionalidades.md)
+- [Planejamento experimental](docs/planejamento_intermediario.md)
+- [Critérios de avaliação](docs/criterios_avaliacao.md)
+- [Hipóteses experimentais](docs/hipoteses_intermediario.md)
+- [Análise comparativa](docs/analise_comparativa.md)
 
 ## Estrutura do repositório
 
+| Caminho | Conteúdo |
+|---|---|
+| [docs/](docs/) | Documentação técnica e análise |
+| [prompts/](prompts/) | Prompts V1, V2 e V3 |
+| [dados/](dados/) | Casos fictícios, gabarito e entradas experimentais |
+| [scripts/](scripts/) | Geração das entradas, método convencional e métricas |
+| [resultados/](resultados/) | Evidências do Básico e do Intermediário |
 
+## Reprodução
 
-- docs/: documentação técnica.
+Ferramentas: ChatGPT (GPT-6.2, modo Instantânea, conforme a interface), Python 3.13, Git/GitHub, CMD e Bloco de Notas.
 
-- prompts/: versões dos prompts.
+Na raiz do repositório, execute:
 
-- dados/: casos de teste fictícios.
+```cmd
+python scripts\gerar_prompts.py
+python scripts\classificador_convencional.py
+python scripts\avaliar_classificacao.py
+```
 
-- resultados/: registros e análises experimentais.
+O primeiro comando gera as 30 entradas a partir dos prompts e da base [casos_teste_intermediario.csv](dados/casos_teste_intermediario.csv). Para reproduzir a coleta do LLM, envie cada entrada em uma nova conversa temporária, com o mesmo modelo e modo, sem enviar o gabarito; preserve a resposta original. Para uma nova rodada, registre as respostas em uma cópia do projeto, sem sobrescrever as evidências publicadas.
 
-- src/: pasta reservada para scripts auxiliares.
+O segundo comando executa o classificador determinístico. O terceiro calcula as métricas usando as respostas e o gabarito, registrando os resultados em CSV. A avaliação qualitativa não é gerada automaticamente pelo script: utiliza a rubrica e a conferência das respostas.
 
+- [Respostas experimentais e resultados](resultados/intermediario/)
+- [Métricas de classificação](resultados/intermediario/metricas_classificacao.csv)
+- [Avaliação qualitativa](resultados/intermediario/avaliacao_qualitativa.csv)
 
+As respostas do LLM podem variar; a reprodução está sujeita à disponibilidade do modelo e às configurações da plataforma.
 
-## Resultados preliminares
+## Evolução
 
-
-
-| Teste | Situação | Pontuação |
-|---|---|---|
-| T01 | Mensagem simples | 4/4 |
-| T02 | Múltiplos assuntos | 4/4 |
-| T03 | Alto impacto | 4/4 |
-
-
-
-Pontuação acumulada: 12/12.
-
-
-
-Erros críticos observados: 0.
-
-
-
-Os resultados são preliminares e não demonstram superioridade sobre métodos convencionais nem segurança para implantação institucional.
-
-
-
-## Ferramentas utilizadas
-
-
-
-- ChatGPT - GPT-6.2, modo Instantânea.
-
-- Git.
-
-- Prompt de Comando do Windows.
-
-- Bloco de Notas.
-
-
-
-Ferramentas previstas para as próximas etapas:
-
-
-
-- GitHub.
-
-- Python, quando necessário.
-
-
-
-## Reprodução dos experimentos
-
-
-
-1. Consultar o arquivo prompts/prompt_v1.txt.
-
-2. Selecionar uma mensagem do arquivo dados/casos_teste_basico.csv.
-
-3. Substituir o campo de mensagem no prompt.
-
-4. Executar em uma nova conversa temporária do ChatGPT.
-
-5. Registrar a resposta original.
-
-6. Avaliar conforme os critérios do memorando técnico.
-
-
-
-A reprodução está sujeita à disponibilidade do modelo,
-
-à variação das respostas e às configurações da plataforma.
-
-
-
-## Documentação e evidências
-
-
-
-- [Memorando técnico](MEMORANDO_TECNICO.md)
-
-- [Análise de funcionalidades](docs/analise_funcionalidades.md)
-
-- [Prompt V1](prompts/prompt_v1.txt)
-
-- [Casos de teste](dados/casos_teste_basico.csv)
-
-- [Resultados consolidados](resultados/resultados_basico.csv)
-
-
-
-## Etapas do projeto
-
-
-
-- [x] Nível Básico
-
-- [ ] Nível Intermediário
-
-- [ ] Nível Avançado
-
-
-
-## Vídeo de apresentação
-
-
-
-A desenvolver após a conclusão dos três níveis.
-
-
-
-## Status
-
-
-
-Nível Básico concluído.
-
-
-
-Próxima etapa: Nível Intermediário.
-
-
-
+- [x] Nível Básico — [p1-basico](https://github.com/lazevsil-png/projeto-p1/tree/p1-basico)
+- [ ] Nível Intermediário — resultados consolidados; revisão e tag pendentes.
+- [ ] Nível Avançado — riscos, governança, piloto e recomendação final.
+- [ ] Vídeo de apresentação — após a conclusão dos três níveis.

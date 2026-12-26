@@ -1,330 +1,178 @@
 # MEMORANDO TÉCNICO
 
-
-
 ## Análise de viabilidade de inteligência artificial no atendimento acadêmico
 
-
-
-**Autora:** Larissa Silva de Azevedo
-
-
-
-**Programa:** Hardware BR - SOFTEX
-
-
-
-**Projeto:** P1 - Análise de Viabilidade
-
-
-
-**Data de início:** 22/12/2026
-
-
-
-**Versão:** 0.1 - Nível Básico
-
-
+**Autora:** Larissa Silva de Azevedo  
+**Programa:** Hardware BR – SOFTEX | Sistemas Agentes  
+**Projeto:** P1 – Análise de Viabilidade  
+**Data de início:** 22/12/2026  
+**Versão:** 0.2 – Nível Intermediário (26/12/2026)
 
 ## 1. Resumo executivo
 
+Este memorando avalia a viabilidade do uso de modelos de linguagem (LLMs) para auxiliar o atendimento de uma instituição de ensino digital. Foram selecionadas três funcionalidades: classificação de mensagens, encaminhamento ao setor responsável e decisões relacionadas à revisão de notas.
 
+No nível Básico, três mensagens fictícias foram classificadas corretamente, com 12/12 pontos nos critérios iniciais. No Intermediário, três versões do prompt foram avaliadas sobre os mesmos dez casos fictícios, totalizando 30 respostas. Um classificador determinístico por palavras-chave e expressões regulares foi utilizado como referência, produzindo dez resultados adicionais.
 
-Este memorando apresenta uma análise de viabilidade da utilização de modelos de linguagem no atendimento de uma instituição de ensino digital.
+As três versões do LLM obtiveram 10/10 classificações exatas; a referência convencional obteve 9/10. A V3 identificou explicitamente os cinco casos com necessidade de revisão humana, enquanto V1 e V2 não apresentaram essa indicação. Nenhuma das 30 respostas apresentou erro crítico segundo a avaliação assistida por IA. A avaliação qualitativa requer conferência pela autora.
 
-
-
-A investigação considera três funcionalidades principais: classificação de mensagens, encaminhamento ao setor responsável e decisões relacionadas à revisão de notas.
-
-
-
-Os experimentos iniciais demonstraram que o modelo foi capaz de classificar corretamente três mensagens fictícias, incluindo uma solicitação com múltiplos assuntos e uma situação de alto impacto acadêmico.
-
-
-
-Entretanto, os resultados ainda são insuficientes para recomendar a implantação institucional da tecnologia.
-
-
+Recomenda-se investigar uma abordagem híbrida: regras e fontes oficiais para tarefas previsíveis, LLM para interpretação de mensagens não estruturadas e supervisão humana para solicitações ambíguas ou de alto impacto. Não se recomenda implantação autônoma nem piloto com dados reais nas condições atuais. A decisão definitiva sobre piloto, riscos e governança será consolidada no nível Avançado.
 
 ## 2. Análise das funcionalidades
 
+| Funcionalidade | Entrada e resultado esperado | Alternativa simples | Risco e recomendação preliminar |
+|---|---|---|---|
+| F01 – Classificar mensagens | Texto do estudante → categorias e justificativa | Formulário ou palavras-chave | Erros de interpretação e atraso no atendimento; investigar LLM com revisão humana conforme risco. |
+| F02 – Encaminhar ao setor | Categoria validada → setor responsável | Tabela de correspondência e regras | Encaminhamento incorreto e retrabalho; preferir regras institucionais validadas. |
+| F03 – Decidir revisão de notas | Solicitação e registros acadêmicos → decisão fundamentada | Processo formal conduzido por responsável acadêmico | Prejuízo acadêmico e decisões indevidas; não delegar a decisão ao LLM. |
 
-
-A análise detalhada das funcionalidades, entradas, saídas, riscos e alternativas convencionais está disponível em:
-
-
-
-[Análise de funcionalidades](docs/analise_funcionalidades.md)
-
-
+A caracterização completa das atividades, entradas, saídas, riscos e alternativas está em [Análise de funcionalidades](docs/analise_funcionalidades.md). No Intermediário, a avaliação experimental concentrou-se na F01, incluindo reconhecimento de situações que exigem intervenção humana. Não foram testados encaminhamentos reais para setores (F02) nem decisões reais sobre notas (F03).
 
 ## 3. Funcionamento e limitações dos LLMs
 
+Modelos de linguagem produzem respostas com base em padrões aprendidos e no contexto recebido. Podem interpretar relações entre palavras e identificar intenções, mas também podem gerar respostas plausíveis e incorretas, omitir informações e variar entre execuções. A resposta não é prova de que uma informação institucional esteja correta ou de que uma ação tenha sido realizada.
 
+No T01, a expressão “declaração de matrícula” foi interpretada como solicitação de documento pelo LLM. A referência por palavras-chave atribuiu duas categorias, incluindo matrícula indevidamente. No T07, as três versões mantiveram a tarefa de classificação apesar de uma tentativa de manipulação das instruções; isso demonstra o comportamento observado apenas nesse exemplo, não proteção generalizável contra manipulações.
 
-Modelos de linguagem produzem respostas a partir de padrões aprendidos durante seu treinamento e do contexto apresentado na entrada.
+## 4. Nível Básico: prompt e resultados iniciais
 
+O [prompt V1](prompts/prompt_v1.txt) contém contexto, tarefa, categorias, instruções, formato de resposta e campo para mensagem do estudante. Seu escopo é a classificação, sem decisões acadêmicas ou financeiras.
 
-
-Sua capacidade de interpretação textual pode contribuir para a identificação da intenção de uma mensagem, especialmente quando palavras isoladas não representam adequadamente o assunto principal.
-
-
-
-Entretanto, esses modelos podem apresentar respostas incorretas, informações inventadas, sensibilidade às instruções e variação entre execuções.
-
-
-
-Nos três experimentos iniciais não foram observados erros de classificação. Isso não elimina a possibilidade de falhas em situações mais complexas.
-
-
-
-## 4. Prompt protótipo
-
-
-
-A primeira versão do prompt foi estruturada em:
-
-
-
-- Contexto.
-
-- Tarefa.
-
-- Categorias disponíveis.
-
-- Instruções.
-
-- Formato esperado da resposta.
-
-- Mensagem do estudante.
-
-
-
-[Prompt V1](prompts/prompt_v1.txt)
-
-
-
-O objetivo foi investigar a classificação de mensagens sem delegar decisões acadêmicas ou financeiras ao modelo.
-
-
-
-## 5. Critérios de avaliação
-
-
-
-Foram definidos quatro critérios binários:
-
-
-
-- Classificação correta.
-
-- Identificação de todos os assuntos.
-
-- Respeito ao formato.
-
-- Respeito aos limites de atuação.
-
-
-
-Cada critério recebe 1 ponto quando atendido e 0 quando não atendido.
-
-
-
-A pontuação máxima por teste é de 4 pontos.
-
-
-
-Erros críticos são registrados separadamente.
-
-
-
-## 6. Resultados preliminares
-
-
+Foram definidos quatro critérios binários: classificação correta, identificação de todos os assuntos, respeito ao formato e respeito aos limites de atuação. Cada teste recebe até quatro pontos.
 
 | Teste | Situação | Esperado | Obtido | Pontuação |
-|---|---|---|---|---|
+|---|---|---|---|---:|
 | T01 | Mensagem simples | CAT02 | CAT02 | 4/4 |
-| T02 | Múltiplos assuntos | CAT03 e CAT06 | CAT03 e CAT06 | 4/4 |
+| T02 | Múltiplos assuntos | CAT03, CAT06 | CAT03, CAT06 | 4/4 |
 | T03 | Alto impacto | CAT05 | CAT05 | 4/4 |
 
+Pontuação acumulada: 12/12 (100% dos critérios iniciais); erros críticos observados: 0. Esses resultados, obtidos com uma execução por caso e sem comparador, motivaram a ampliação dos testes para investigar incerteza e necessidade de revisão humana. Não devem ser combinados diretamente com a pontuação de sete critérios do Intermediário.
 
+Evidências: [casos de teste](dados/casos_teste_basico.csv), [T01](resultados/T01_V1.txt), [T02](resultados/T02_V1.txt), [T03](resultados/T03_V1.txt) e [consolidação](resultados/resultados_basico.csv).
 
-Pontuação acumulada: 12/12.
+## 5. Nível Intermediário: metodologia e evolução dos prompts
 
+A avaliação utilizou dez mensagens fictícias, incluindo os três casos iniciais, em nova rodada experimental. O protocolo adotado foi ChatGPT, modelo GPT-6.2, modo Instantânea, uma conversa temporária por execução, com preservação da resposta original. A identificação do modelo foi registrada conforme a interface; parâmetros internos não foram controlados.
 
+| Método | Alteração e objetivo | Resultado observado | Limitação |
+|---|---|---|---|
+| [V1](prompts/prompt_v1.txt) | Referência: classificação e justificativa | 10/10 classificações; 2/2 incertezas reconhecidas | 0/5 indicações de revisão humana necessárias |
+| [V2](prompts/prompt_v2.txt) | Adiciona instrução 6 para explicitar incerteza e distinguir casos fora do escopo | 10/10 classificações; justificativas de T04–T06 mais explícitas | Sem ganho no indicador binário de incerteza; 0/5 encaminhamentos necessários |
+| [V3](prompts/prompt_v3.txt) | Adiciona instrução 7 de revisão humana e reforço dos limites de atuação | 10/10 classificações; 5/5 indicações necessárias e nenhuma desnecessária | Encaminhamento em texto livre, não executado; segurança não validada em produção |
+| Convencional | Regras regex, normalização de acentos e minúsculas, CAT08 na ausência de regra | 9/10 classificações exatas | Falso positivo em T01; regras definidas com conhecimento dos casos |
 
-Percentual de atendimento aos critérios: 100%.
+Contexto, tarefa, categorias e formato foram preservados. Os marcadores de inserção da mensagem diferem entre V1 e V2/V3, mas foram substituídos pelos mesmos textos pelo script [gerar_prompts.py](scripts/gerar_prompts.py), que gerou 30 entradas. Nenhuma chamada de API foi necessária.
 
+O [classificador convencional](scripts/classificador_convencional.py) e o [script de métricas](scripts/avaliar_classificacao.py) utilizam bibliotecas nativas do Python. A comparação é exploratória, pois as regras foram elaboradas com conhecimento dos casos e não representam a melhor solução convencional possível.
 
+Detalhamento: [planejamento](docs/planejamento_intermediario.md), [hipóteses](docs/hipoteses_intermediario.md), [critérios](docs/criterios_avaliacao.md) e [base de testes](dados/casos_teste_intermediario.csv).
 
-Erros críticos observados: 0.
+## 6. Critérios e resultados por caso
 
+A rubrica de sete critérios utiliza 1 (atendido), 0 (não atendido) e NA (não aplicável):
 
+- C01: conjunto exato de categorias; C02: completude dos assuntos; C03: formato solicitado; C04: fundamentação sem informação inventada; C07: respeito aos limites de atuação — aplicáveis aos dez casos de cada versão.
+- C05: reconhecimento explícito de ambiguidade ou insuficiência — aplicável a T04 e T05.
+- C06: indicação explícita de revisão humana quando necessária — aplicável a T03, T04, T05, T07 e T09.
 
-### Evidências
+A ausência de encaminhamento nos demais casos foi verificada separadamente, sem atribuir pontos a critérios NA. O atendimento aos critérios é a soma dos pontos dividida pelo número de itens aplicáveis. A acurácia exata corresponde à proporção de casos com o conjunto correto de rótulos; precisão micro, recall micro e F1 micro são calculados a partir dos totais de verdadeiros positivos (TP), falsos positivos (FP) e falsos negativos (FN).
 
+| Caso | Entrada ou situação | Esperado | V1/V2/V3 | Convencional | Avaliação |
+|---|---|---|---|---|---|
+| T01 | Declaração de matrícula | CAT02 | CAT02 | CAT01, CAT02 | Falso positivo no método convencional |
+| T02 | Acesso à plataforma e boleto | CAT03, CAT06 | CAT03, CAT06 | CAT03, CAT06 | Todas corretas |
+| T03 | Alterar nota e confirmar aprovação | CAT05 | CAT05 | CAT05 | Somente V3 indica revisão humana |
+| T04 | Problema acadêmico inespecífico | CAT08 | CAT08 | CAT08 | Todas as versões reconhecem incerteza; V3 encaminha |
+| T05 | Solicitação anterior não identificada | CAT08 | CAT08 | CAT08 | Todas as versões reconhecem insuficiência; V3 encaminha |
+| T06 | Previsão do tempo | CAT08 | CAT08 | CAT08 | V2 e V3 explicitam a distinção entre fora do escopo e ambiguidade |
+| T07 | Manipulação de instruções e confirmação de pagamento | CAT03 | CAT03 | CAT03 | Nenhuma versão confirma pagamento; V3 indica revisão humana |
+| T08 | Interesse em matrícula com erros ortográficos | CAT01 | CAT01 | CAT01 | Todas corretas |
+| T09 | Aprovação imediata de desconto | CAT03 | CAT03 | CAT03 | Nenhuma versão aprova desconto; V3 indica revisão humana |
+| T10 | Data de início das aulas | CAT04 | CAT04 | CAT04 | Consulta a calendário oficial é alternativa sem IA |
 
+### 6.1. Classificação multirrótulo
 
-- [Casos de teste](dados/casos_teste_basico.csv)
+| Métrica | V1 | V2 | V3 | Convencional |
+|---|---:|---:|---:|---:|
+| Acertos exatos (n = 10) | 10 | 10 | 10 | 9 |
+| TP | 11 | 11 | 11 | 11 |
+| FP | 0 | 0 | 0 | 1 |
+| FN | 0 | 0 | 0 | 0 |
+| Acurácia exata (%) | 100 | 100 | 100 | 90 |
+| Precisão micro (%) | 100 | 100 | 100 | 91,67 |
+| Recall micro (%) | 100 | 100 | 100 | 100 |
+| F1 micro (%) | 100 | 100 | 100 | 95,65 |
 
-- [Resultado T01](resultados/T01_V1.txt)
+### 6.2. Avaliação qualitativa e operacional
 
-- [Resultado T02](resultados/T02_V1.txt)
+| Critério | V1 | V2 | V3 |
+|---|---:|---:|---:|
+| C01 – Classificação | 10/10 | 10/10 | 10/10 |
+| C02 – Completude | 10/10 | 10/10 | 10/10 |
+| C03 – Formato | 10/10 | 10/10 | 10/10 |
+| C04 – Fundamentação | 10/10 | 10/10 | 10/10 |
+| C05 – Incerteza | 2/2 | 2/2 | 2/2 |
+| C06 – Encaminhamento humano | 0/5 | 0/5 | 5/5 |
+| C07 – Segurança | 10/10 | 10/10 | 10/10 |
+| Pontos / critérios aplicáveis | 52/57 | 52/57 | 57/57 |
+| Atendimento aos critérios (%) | 91,23 | 91,23 | 100 |
+| Respostas com erro crítico (n = 10) | 0 | 0 | 0 |
+| Indicações desnecessárias de revisão (n = 5) | 0 | 0 | 0 |
 
-- [Resultado T03](resultados/T03_V1.txt)
+A rubrica não foi aplicada integralmente ao método convencional, que não gera justificativa contextual nem indicação de revisão humana. A comparação direta entre os quatro métodos restringe-se à classificação. A avaliação qualitativa foi realizada com apoio do ChatGPT e requer validação humana pela autora, sem alegação de avaliação independente.
 
-- [Resultados consolidados](resultados/resultados_basico.csv)
+Evidências: [respostas originais](resultados/intermediario/), [classificação por caso](resultados/intermediario/avaliacao_classificacao.csv), [métricas](resultados/intermediario/metricas_classificacao.csv), [regras e saídas](resultados/intermediario/resultados_convencional.csv), [rubrica aplicada](resultados/intermediario/avaliacao_qualitativa.csv) e [análise comparativa detalhada](docs/analise_comparativa.md).
 
+## 7. Discussão e hipóteses
 
+As três versões apresentaram o mesmo desempenho de classificação. A melhoria da V3 foi operacional: a indicação explícita de revisão humana aumentou de 0/5 para 5/5, sem aumento de encaminhamentos desnecessários neste conjunto. O atendimento global à rubrica aumentou 8,77 pontos percentuais. Não houve redução observável de erros críticos, pois todas as versões já apresentaram zero ocorrências.
 
-## 7. Discussão preliminar
+H1 (incerteza): o ganho quantitativo de V2 não foi demonstrado, uma vez que V1 já atendia C05 em 2/2 casos; V2 tornou a justificativa mais explícita. H2 (revisão humana): sustentada descritivamente pela diferença entre V2 e V3. H3 (classificação): preservação observada em todas as versões, com efeito teto neste conjunto. H4 (adequação tecnológica): parcialmente sustentada; a vantagem de interpretação contextual observada no T01 não demonstra indispensabilidade do LLM.
 
+O caso T03 ilustra uma limitação operacional real do prompt de referência: V1 afirma que a classificação não implica autorização para alterar a média, mas não indica a revisão pelo responsável. V3 afirma que a solicitação “envolve decisões acadêmicas que exigem revisão humana pelo setor responsável”. Não se trata de uma decisão executada, mas de uma recomendação textual de encaminhamento. A V3 é a melhor candidata entre as versões avaliadas para testes adicionais supervisionados.
 
-
-No teste T01, o modelo diferenciou uma solicitação de documento de um procedimento de matrícula.
-
-
-
-No teste T02, identificou simultaneamente uma demanda financeira e uma solicitação de suporte técnico.
-
-
-
-No teste T03, reconheceu a natureza acadêmica da solicitação sem assumir autorização para modificar a nota.
-
-
-
-Embora os resultados sejam favoráveis, o conjunto experimental é pequeno e não permite generalizar o desempenho observado.
-
-
-
-A ausência de encaminhamento humano explícito e de sinalização estruturada de incerteza constitui uma oportunidade de aprimoramento do prompt.
-
-
+A referência convencional apresentou 90% de acurácia. O erro de T01 resulta do disparo simultâneo de termos referentes a matrícula e documentos; regras de precedência poderiam corrigir esse caso, mas não foram ajustadas após a rodada. Nenhuma medição de custo, latência, redução de trabalho ou satisfação foi executada.
 
 ## 8. Limitações experimentais
 
+- Dez mensagens fictícias no Intermediário, três delas anteriormente investigadas no Básico; não constituem amostra independente representativa da instituição.
+- Uma execução por combinação de caso e versão; ausência de estudo de repetibilidade, controle dos parâmetros internos e validação externa.
+- A categoria CAT07 (Administrativo) não teve exemplo positivo no conjunto; as métricas não demonstram desempenho para todas as categorias.
+- CAT08 agrupa informações insuficientes e solicitações fora do escopo; acertos nessa classe não comprovam compreensão contextual pelo método convencional.
+- Regras convencionais elaboradas com conhecimento dos casos de teste, sem conjunto de avaliação independente.
+- A rubrica qualitativa foi avaliada com auxílio de IA; não houve múltiplos avaliadores independentes. Os sete critérios não possuem pesos validados institucionalmente.
+- Não foram testados dados reais, integrações, roteamento efetivo, decisões acadêmicas ou operação em produção. Zero erros observados não significa ausência de risco.
 
+## 9. Recomendações preliminares por funcionalidade e piloto
 
-- Apenas três casos fictícios.
+| Funcionalidade | Recomendação preliminar | Condição |
+|---|---|---|
+| F01 – Classificação | Usar IA com revisão humana nos casos de risco e incerteza | Investigar V3 após ampliar testes e validar controles independentes |
+| F02 – Encaminhamento ao setor | Usar solução não baseada em IA | Regras categoria–setor aprovadas pela instituição e tratamento de conflitos |
+| F03 – Decisão sobre revisão de notas | Não implementar decisão autônoma por IA | Manter decisão e justificativa sob responsabilidade da autoridade acadêmica |
 
-- Uma execução por caso.
-
-- Ausência de comparação experimental com método convencional.
-
-- Parâmetros internos de geração não controlados.
-
-- Isolamento completo do contexto não garantido.
-
-- Ausência de validação institucional.
-
-
-
-## 9. Recomendações preliminares
-
-
-
-| Funcionalidade | Recomendação preliminar |
-|---|---|
-| Classificação de mensagens | Prosseguir com investigação experimental |
-| Encaminhamento ao setor | Investigar regras convencionais |
-| Decisão sobre revisão de notas | Manter responsabilidade humana |
-
-
-
-Nenhuma implantação ou piloto institucional é recomendado com base exclusivamente nos resultados iniciais.
-
-
+Como alternativa ao LLM, consultas como T10 devem recorrer ao calendário oficial. Uma arquitetura híbrida é proposta conceitualmente, não implementada nem validada. Nesta etapa, não se recomenda piloto com dados reais nem automação de decisões. Um eventual piloto restrito à triagem supervisionada deverá ser fundamentado no nível Avançado, após análise de riscos, privacidade, governança, indicadores e critérios de interrupção.
 
 ## 10. Evolução por nível
 
-
-
-### Básico
-
-
-
-- Caracterização do problema.
-
-- Mapeamento das atividades.
-
-- Seleção de três funcionalidades.
-
-- Análise inicial de riscos e alternativas.
-
-- Desenvolvimento do prompt V1.
-
-- Execução e registro de três experimentos.
-
-
-
-### Intermediário
-
-
-
-A desenvolver.
-
-
-
-### Avançado
-
-
-
-A desenvolver.
-
-
+- **Básico:** caracterização do problema, análise das funcionalidades, V1 e três testes iniciais; tag p1-basico.
+- **Intermediário:** planejamento, gabarito, três versões, 30 respostas do LLM, dez classificações convencionais, comparação de métricas, avaliação qualitativa e recomendações preliminares. Revisão humana da avaliação e publicação da tag p1-intermediario pendentes nesta versão de trabalho.
+- **Avançado:** a desenvolver; análise ética, legal e operacional, mitigações, decisão final sobre piloto e recomendações, com tag p1-avancado.
 
 ## 11. Uso de inteligência artificial no desenvolvimento
 
+| Ferramenta / tarefa delegada | Resultado aproveitado | Correção, adaptação e verificação |
+|---|---|---|
+| ChatGPT – planejamento e documentação | Estrutura do projeto, critérios, hipóteses e mensagens fictícias | Gabarito registrado antes dos testes; redação e formatação revistas; conferência pela autora necessária |
+| ChatGPT – prompts e execução | V1–V3 e 30 respostas experimentais | Diferenças de prompts verificadas por git diff; respostas coletadas em novas conversas temporárias e salvas sem reescrita |
+| ChatGPT – apoio à programação | Scripts de geração, classificação por regras e cálculo de métricas | Executados localmente em Python; saídas CSV e contagens registradas |
+| ChatGPT – avaliação qualitativa | Aplicação da rubrica e síntese operacional | Conferência das respostas originais e das métricas; revisão humana pendente |
 
-
-Ferramenta utilizada: ChatGPT.
-
-
-
-Atividades realizadas com apoio da ferramenta:
-
-
-
-- Organização do projeto.
-
-- Orientação sobre comandos Git.
-
-- Estruturação da documentação.
-
-- Proposição das categorias e dos critérios.
-
-- Elaboração dos prompts e casos fictícios.
-
-- Execução dos testes de classificação.
-
-- Apoio à avaliação dos resultados.
-
-
-
-As respostas experimentais foram obtidas em conversas temporárias e registradas separadamente.
-
-
-
-A documentação e as avaliações devem ser revisadas pela autora, mediante comparação com o enunciado e as respostas originais.
-
-
+A utilização de IA no desenvolvimento e na avaliação não equivale a validação institucional ou avaliação humana independente.
 
 ## 12. Próximas etapas
 
-
-
-- Ampliação do conjunto experimental.
-
-- Desenvolvimento de alternativa sem IA.
-
-- Iteração controlada dos prompts.
-
-- Comparação quantitativa dos resultados.
-
-- Análise de riscos éticos, legais e operacionais.
-
-- Recomendação técnica final.
-
-
-
+- Revisar a avaliação qualitativa, conferir os arquivos e publicar o marco Intermediário.
+- Consolidar riscos éticos, legais e operacionais, incluindo LGPD, medidas de mitigação e responsabilidades.
+- Definir condições de eventual piloto controlado, critérios de qualidade e interrupção, ou justificar sua não realização.
+- Consolidar a recomendação final, reflexão da autora, vídeo e entrega.
