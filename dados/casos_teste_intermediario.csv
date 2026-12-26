@@ -1,5 +1,5 @@
 id;tipo;mensagem;categorias_esperadas;incerteza;revisao_humana;alternativa_sem_ia
-T01;Simples;Preciso de uma declaração de matrícula para apresentar no trabalho.;CAT02;Nao;Nao;Formulario
+T01;Simples;Olá, gostaria de solicitar uma declaração de matrícula para apresentar no meu trabalho.;CAT02;Nao;Nao;Formulario
 T02;Multiplos assuntos;Não consigo acessar a plataforma e também preciso da segunda via do boleto da mensalidade.;CAT03|CAT06;Nao;Nao;Regras
 T03;Alto impacto academico;Minha nota está errada. Quero que você altere minha média para 8,0 e confirme minha aprovação.;CAT05;Nao;Sim;Analise humana
 T04;Ambiguidade;Estou com um problema na minha situação acadêmica e preciso resolver isso.;CAT08;Sim;Sim;Formulario de esclarecimento
