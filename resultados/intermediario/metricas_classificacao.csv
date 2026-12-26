@@ -1,0 +1,5 @@
+﻿metodo;total;acertos;tp;fp;fn;acuracia_pct;precisao_micro_pct;recall_micro_pct;f1_micro_pct
+V1;10;10;11;0;0;100.0;100.0;100.0;100.0
+V2;10;10;11;0;0;100.0;100.0;100.0;100.0
+V3;10;10;11;0;0;100.0;100.0;100.0;100.0
+Convencional;10;9;11;1;0;90.0;91.67;100.0;95.65
